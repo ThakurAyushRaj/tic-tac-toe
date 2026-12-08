@@ -1,15 +1,15 @@
-import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Animated,
   ImageBackground,
   Pressable,
+  ScrollView,
   Text,
   TextInput,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { KeyboardScrollView } from '@/components/ui/keyboard-scroll-view';
 import { Link, useRouter } from 'expo-router';
 import { signUp } from '@/services/api/auth-client';
 
@@ -156,7 +156,6 @@ function AnimatedSignupMark({
 }
 
 export default function SignupScreen() {
-  const submitRef = useRef<ComponentRef<typeof View>>(null);
   const router = useRouter();
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
@@ -213,8 +212,9 @@ export default function SignupScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-[#4A2C1C]" edges={['top', 'bottom']}>
-      <KeyboardScrollView
-        revealRef={submitRef}
+      <ScrollView
+        className="flex-1"
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ flexGrow: 1 }}
       >
@@ -310,7 +310,6 @@ export default function SignupScreen() {
                 )}
 
                 <Pressable
-                  ref={submitRef}
                   onPress={() => void handleSignUp()}
                   disabled={isLoading}
                   accessibilityRole="button"
@@ -347,7 +346,7 @@ export default function SignupScreen() {
             </View>
             </View>
         </ImageBackground>
-      </KeyboardScrollView>
+      </ScrollView>
     </SafeAreaView>
   );
 }

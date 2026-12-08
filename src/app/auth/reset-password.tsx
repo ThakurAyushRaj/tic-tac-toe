@@ -1,20 +1,19 @@
-import { useRef, useState, type ComponentRef } from 'react';
+import { useState } from 'react';
 import {
   ActivityIndicator,
   ImageBackground,
   Pressable,
+  ScrollView,
   Text,
   TextInput,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { KeyboardScrollView } from '@/components/ui/keyboard-scroll-view';
 import { Link } from 'expo-router';
 import { resetPassword } from '@/services/api/auth-client';
 import { useAuth } from '@/contexts/auth-context';
 
 export default function ResetPasswordScreen() {
-  const submitRef = useRef<ComponentRef<typeof View>>(null);
   const { authError } = useAuth();
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -58,8 +57,9 @@ export default function ResetPasswordScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-[#4A2C1C]" edges={['top', 'bottom']}>
-      <KeyboardScrollView
-        revealRef={submitRef}
+      <ScrollView
+        className="flex-1"
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ flexGrow: 1 }}
       >
@@ -158,7 +158,6 @@ export default function ResetPasswordScreen() {
                 )}
 
                 <Pressable
-                  ref={submitRef}
                   onPress={() => void handleResetPassword()}
                   disabled={isLoading}
                   accessibilityRole="button"
@@ -189,7 +188,7 @@ export default function ResetPasswordScreen() {
             </View>
           </View>
         </ImageBackground>
-      </KeyboardScrollView>
+      </ScrollView>
     </SafeAreaView>
   );
 }
